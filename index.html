@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>NiggaXClient</title>
+
+  <!-- Sosyal / Paylaşım Meta Etiketleri -->
+  <meta name="og:site_name" content="NiggaXClient">
+  <meta name="og:type" content="website">
+  <meta name="og:title" content="NiggaXClient — Ana Sayfa">
+  <meta name="og:description" content="Hızlı, hafif Countur Strike 2 Hilesi.">
+  <meta name="theme-color" content="#e64b64">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+  <!-- İkon ve Yazı Tipleri -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --accent: #e64b64;
+      --accent-hover: #ff5c77;
+      --discord-color: #5865F2;
+      --discord-hover: #6d78f8;
+      --bg-dark: #111215;
+      --bg-dark-card: #191b20;
+      --bg-light: #f4f5f7;
+      --bg-light-card: #ffffff;
+      --text-light: #f1f3f5;
+      --text-muted: #9aa0a6;
+      --text-dark: #18191c;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.25s ease;
+    }
+
+    /* Yükleniyor Ekranı */
+    .loader-container {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+
+    body.loaded .loader-container {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Arka Plan Videosu ve Karartma Katmanı */
+    .site {
+      position: relative;
+      width: 100%;
+    }
+
+    .showcase {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      object-fit: cover;
+      z-index: -2;
+      filter: brightness(0.35);
+      background: radial-gradient(circle at center, #1e2028 0%, #0d0e11 100%);
+    }
+
+    .video-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      background: linear-gradient(180deg, rgba(17, 18, 21, 0.45) 0%, rgba(17, 18, 21, 0.95) 100%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Hero / Başlık Alanı */
+    header {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem 1.5rem;
+    }
+
+    .hero {
+      max-width: 780px;
+      width: 100%;
+      padding-top: 4rem;
+    }
+
+    .hero-title a {
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      color: #ffffff;
+      text-shadow: 0 4px 24px rgba(230, 75, 100, 0.35);
+    }
+
+    .hero-title a:hover {
+      color: var(--accent);
+    }
+
+    .hero-subtitle-link h3 {
+      font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+      font-weight: 400;
+      color: var(--text-muted);
+      margin: 0.75rem 0 2.2rem;
+    }
+
+    .hero-subtitle-link a {
+      color: var(--accent);
+      font-weight: 600;
+      border-bottom: 1px solid transparent;
+    }
+
+    .hero-subtitle-link a:hover {
+      border-bottom-color: var(--accent);
+    }
+
+    /* Hero Butonları */
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .hero-button,
+    .button-discord {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.85rem 1.9rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-button {
+      background-color: var(--accent);
+    }
+
+    .hero-button:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(230, 75, 100, 0.35);
+    }
+
+    .button-discord {
+      background-color: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(6px);
+    }
+
+    .button-discord:hover {
+      background-color: var(--discord-color);
+      border-color: var(--discord-color);
+      transform: translateY(-2px);
+    }
+
+    /* Kaydırma Fare Animasyonu */
+    .space-250px {
+      height: 140px;
+    }
+
+    .moving-mouse-holder {
+      display: flex;
+      justify-content: center;
+    }
+
+    .mouse-icon {
+      width: 26px;
+      height: 42px;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      border-radius: 14px;
+      position: relative;
+      transition: border-color 0.25s ease;
+    }
+
+    .mouse-icon:hover {
+      border-color: var(--accent);
+    }
+
+    .mouse-icon::before {
+      content: '';
+      width: 4px;
+      height: 8px;
+      background-color: var(--accent);
+      border-radius: 2px;
+      position: absolute;
+      top: 7px;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: scrollWheel 1.6s infinite ease-in-out;
+    }
+
+    @keyframes scrollWheel {
+      0% { opacity: 1; top: 7px; }
+      100% { opacity: 0; top: 22px; }
+    }
+
+    /* Gezinme Menüsü */
+    .header.dark {
+      background-color: rgba(17, 18, 21, 0.92);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.1rem 1.5rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .nav_links {
+      list-style: none;
+      display: flex;
+      gap: 2.5rem;
+    }
+
+    .nav_links a {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      letter-spacing: 0.3px;
+      position: relative;
+      padding-bottom: 4px;
+    }
+
+    .nav_links a:hover {
+      color: #ffffff;
+    }
+
+    .nav_links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    .nav_links a:hover::after {
+      width: 100%;
+    }
+
+    /* Ortak Bölüm Stilleri */
+    section.dark,
+    section.light {
+      padding: 5rem 1.5rem;
+    }
+
+    section.dark {
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+    }
+
+    section.light {
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+    }
+
+    .title-text {
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 2.8rem;
+      position: relative;
+    }
+
+    .title-text::after {
+      content: '';
+      display: block;
+      width: 50px;
+      height: 3px;
+      background-color: var(--accent);
+      margin: 0.6rem auto 0;
+      border-radius: 2px;
+    }
+
+    /* Duyurular Kartı */
+    #announcements-list {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .announcements-card {
+      background-color: var(--bg-dark-card);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 2.2rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .enlarge:hover {
+      transform: scale(1.015);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
+    }
+
+    .announcements-card strong {
+      display: block;
+      font-size: 1.2rem;
+      color: #ffffff;
+      margin-bottom: 0.6rem;
+    }
+
+    .announcements-card p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .space-50px {
+      height: 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      margin-bottom: 28px;
+    }
+
+    /* Geliştiriciler Kartı */
+    #developers-list {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .developers-card {
+      background-color: var(--bg-light-card);
+      border-radius: 14px;
+      padding: 2.2rem 2.8rem;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .shrink:hover {
+      transform: scale(0.97);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .developers-card img {
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent);
+      margin-bottom: 1rem;
+      background-color: #e9ecef;
+    }
+
+    .developers-card h3 a {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .developers-card h3 a:hover {
+      color: var(--accent);
+    }
+
+    .developers-card h4 {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--accent);
+      margin-top: 0.25rem;
+    }
+
+    /* Alt Bilgi */
+    footer {
+      background-color: var(--bg-dark);
+      color: var(--text-muted);
+      text-align: center;
+      padding: 1.8rem 1rem;
+      font-size: 0.85rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    @media (max-width: 600px) {
+      .nav_links {
+        gap: 1.4rem;
+      }
+      .announcements-card {
+        padding: 1.5rem;
+      }
+      .space-250px {
+        height: 90px;
+      }
+    }
+  </style>
+</head>
+
+<body class="loaded">
+  <!-- Yükleniyor Ekranı -->
+  <div class="loader-container">
+    <div class="loader"></div>
+  </div>
+
+  <!-- Site Kapsayıcısı -->
+  <div class="site" id="site">
+    <!-- Arka Plan Videosu (Video yoksa koyu gradyan görünür) -->
+    <video class="showcase" id="video" autoplay muted loop playsinline>
+      <source src="resources/videos/showcase.mp4" type="video/mp4">
+    </video>
+    <div class="video-overlay"></div>
+
+    <div class="content">
+      <!-- Hero / Başlık Alanı -->
+      <header>
+        <div class="hero" id="hero">
+          <div class="hero-title">
+            <a href="#hero">NiggaXClient</a>
+          </div>
+          <div class="hero-subtitle-link">
+            <h3> External <a href="#Navigation">CS2</a> Hilesi</h3>
+          </div>
+          <div class="hero-buttons">
+            <a href="#download" class="hero-button"><i class="fas fa-download"></i> İndir</a>
+            <a href="https://discord.gg/ZRkJb42VkV" target="_blank" rel="noopener noreferrer" class="button-discord"><i class="fab fa-discord"></i> Discord</a>
+          </div>
+          <div class="space-250px"></div>
+
+          <!-- Kaydırma Göstergesi -->
+          <div class="moving-mouse-holder">
+            <a href="#Navigation" aria-label="Aşağı Kaydır">
+              <div class="mouse-icon"></div>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <!-- Gezinme Menüsü -->
+      <div id="Navigation" class="header dark">
+        <nav class="nav">
+          <ul class="nav_links">
+            <li><a href="#hero">Ana Sayfa</a></li>
+            <li><a href="#announcements">Duyurular</a></li>
+            <li><a href="#developers">Geliştiriciler</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Duyurular -->
+      <section id="announcements" class="dark">
+        <h1 class="title-text">Duyurular</h1>
+        <div id="announcements-list">
+          <div class="announcements-card enlarge">
+            <strong>v1 Sürümü Yayında</strong>
+            <p>Sade arayüz bileşenleri, performans kayıpsızlığı eklendi. Destek ve geri bildirim için topluluk kanalımızı kullanabilirsiniz.</p>
+            <div class="space-50px"></div>
+            <strong>Yeni Kullanıcılar İçin Bilgiler</strong>
+            <p>Kurulum : Programı İndir -> Masaüstüne At (veya istediğin bir yere) -> Counter Strike 2'yi Başlat -> Programı Çalıştır.<br>
+              Varsayılan kısayol tuşları uygulama ayarlarından özelleştirilebilir.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Geliştiriciler -->
+      <section id="developers" class="light">
+        <h1 class="title-text">Geliştiriciler</h1>
+        <div id="developers-list">
+          <div class="developers-card shrink">
+            <a href="https://guns.lol/recoilforever" target="_blank" rel="noopener noreferrer">
+              <img alt="Geliştirici Avatarı" title="Geliştirici" src="https://i.pinimg.com/236x/c7/a1/6a/c7a16afec115e589a44969c2ae51721f.jpg" width="128" height="128">
+            </a>
+            <h3><a href="https://guns.lol/recoilforever" target="_blank" rel="noopener noreferrer">Proje Geliştiricisi</a></h3>
+            <h4>RECOIL.FOREVER</h4>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        © 2026 NiggaXClient — Tüm Hakları Saklıdır.
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    window.addEventListener('load', () => {
+      document.body.classList.add('loaded');
+    });
+  </script>
+</body>
+</html>
